@@ -1,2 +1,11 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BankingCredit.Api/BankingCredit.Api.csproj" />
+    <Project Path="src/BankingCredit.Application/BankingCredit.Application.csproj" />
+    <Project Path="src/BankingCredit.Domain/BankingCredit.Domain.csproj" />
+    <Project Path="src/BankingCredit.Infrastructure/BankingCredit.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BankingCredit.Tests/BankingCredit.Tests.csproj" />
+  </Folder>
 </Solution>
