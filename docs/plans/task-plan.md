@@ -20,7 +20,7 @@ Regra prática:
 Criar:
 
 ```text
-BankingCredit.sln
+BankingCredit.slnx
 src/BankingCredit.Api
 src/BankingCredit.Application
 src/BankingCredit.Domain
@@ -40,6 +40,8 @@ Tests -> Api, Application, Domain, Infrastructure
 Critérios de aceite:
 
 - solução compila;
+- solution usa `BankingCredit.slnx`;
+- comandos `dotnet sln` especificam `BankingCredit.slnx` explicitamente;
 - projetos estão referenciados corretamente;
 - nullable habilitado;
 - implicit usings habilitado;

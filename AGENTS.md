@@ -34,14 +34,19 @@ Do not continue to the next task unless explicitly asked.
 
 ## Architecture
 
+Use the .NET SDK solution file format:
+
+- `BankingCredit.slnx`
+
+Do not create or convert to `BankingCredit.sln`. When using `dotnet sln`, specify `BankingCredit.slnx` explicitly.
+
 Use Clean Architecture with the following intended structure:
 
 - `src/BankingCredit.Domain`
 - `src/BankingCredit.Application`
 - `src/BankingCredit.Infrastructure`
 - `src/BankingCredit.Api`
-- `tests/BankingCredit.UnitTests`
-- `tests/BankingCredit.IntegrationTests`
+- `tests/BankingCredit.Tests`
 
 Dependency direction:
 
@@ -49,7 +54,7 @@ Dependency direction:
 - `Application` may reference `Domain`.
 - `Infrastructure` may reference `Application` and `Domain`.
 - `Api` may reference `Application` and `Infrastructure`.
-- Test projects may reference the projects they validate.
+- The test project may reference the projects it validates.
 
 Do not introduce circular dependencies.
 

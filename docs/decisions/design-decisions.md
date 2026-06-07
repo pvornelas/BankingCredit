@@ -16,6 +16,8 @@ BankingCredit.Infrastructure
 BankingCredit.Tests
 ```
 
+O arquivo de solution será `BankingCredit.slnx`, formato gerado pelo SDK .NET 10. Não será criada ou mantida uma `BankingCredit.sln` tradicional nesta fase. Comandos `dotnet sln` devem informar `BankingCredit.slnx` explicitamente.
+
 ### Motivo
 
 A separação ajuda a isolar regras de negócio, casos de uso, infraestrutura e entrada HTTP. Isso melhora testabilidade, manutenção e clareza arquitetural.
