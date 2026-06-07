@@ -1,27 +1,26 @@
-using BankingCredit.Application.Common.Results;
+using BankingCredit.Domain.Common.Results;
 using FluentAssertions;
 
-namespace BankingCredit.Tests.Application.Common.Results;
+namespace BankingCredit.Tests.Domain.Common.Results;
 
-public class ResultOfTTests
+public class ResultTests
 {
     [Fact]
-    public void Success_deve_criar_resultado_de_sucesso_com_valor()
+    public void Success_deve_criar_resultado_de_sucesso_sem_erros()
     {
-        var result = Result<string>.Success("criado");
+        var result = Result.Success();
 
         result.IsSuccess.Should().BeTrue();
         result.IsFailure.Should().BeFalse();
         result.Errors.Should().BeEmpty();
-        result.Value.Should().Be("criado");
     }
 
     [Fact]
     public void Failure_deve_criar_resultado_de_falha_com_um_erro()
     {
-        var error = new Error("Proposta.StatusInvalido", "Status da proposta é inválido.");
+        var error = new Error("Empresa.NaoEncontrada", "Empresa não foi encontrada.");
 
-        var result = Result<string>.Failure(error);
+        var result = Result.Failure(error);
 
         result.IsSuccess.Should().BeFalse();
         result.IsFailure.Should().BeTrue();
@@ -37,7 +36,7 @@ public class ResultOfTTests
             new Error("Requisicao.CampoObrigatorio", "Um campo obrigatório não foi informado.")
         };
 
-        var result = Result<int>.Failure(errors);
+        var result = Result.Failure(errors);
 
         result.IsSuccess.Should().BeFalse();
         result.IsFailure.Should().BeTrue();
@@ -47,18 +46,8 @@ public class ResultOfTTests
     [Fact]
     public void Failure_deve_lancar_excecao_quando_erros_estao_vazios()
     {
-        var act = () => Result<int>.Failure([]);
+        var act = () => Result.Failure([]);
 
         act.Should().Throw<ArgumentException>();
-    }
-
-    [Fact]
-    public void Value_deve_lancar_excecao_quando_resultado_e_falha()
-    {
-        var result = Result<string>.Failure(new Error("Autenticacao.CredenciaisInvalidas", "Credenciais inválidas."));
-
-        var act = () => result.Value;
-
-        act.Should().Throw<InvalidOperationException>();
     }
 }

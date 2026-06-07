@@ -70,6 +70,8 @@ Do not implement a robust RBAC system unless explicitly requested. If authorizat
 
 Do not change public contracts, domain terminology, or business rules without checking the specification and documenting the decision.
 
+Result Pattern types (`Result`, `Result<T>` and `Error`) must live in `BankingCredit.Domain.Common.Results`. `Application` may use them through its reference to `Domain`, but must not keep a duplicate copy. Do not create a `SharedKernel` project in this V1.
+
 ## .NET conventions
 
 Use modern C# and .NET conventions.
@@ -82,6 +84,7 @@ Language policy:
 - Test method names may use Portuguese when they describe system behavior.
 - Widely recognized C# technical terms and conventions may remain in English when appropriate.
 - Technical API names such as `Result`, `Result<T>`, `Error`, `Code`, `Message`, `Value`, `Errors`, `IsSuccess`, and `IsFailure` may remain in English.
+- Technical folder/file names such as `Common`, `Tests`, `Program`, and `appsettings` may remain in English.
 
 Prefer:
 

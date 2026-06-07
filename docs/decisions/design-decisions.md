@@ -67,6 +67,16 @@ Exemplos:
 - `Result`
 - `Result<T>`
 - `Error`
+- `Code`
+- `Message`
+- `Value`
+- `Errors`
+- `IsSuccess`
+- `IsFailure`
+- `Common`
+- `Tests`
+- `Program`
+- `appsettings`
 - `Controller`
 - `Repository`
 - `DbContext`
@@ -200,9 +210,19 @@ Evita acoplar DTOs com DataAnnotations e permite validações mais expressivas.
 
 Use cases retornarão `Result` ou `Result<T>` para erros esperados.
 
+`Result`, `Result<T>` e `Error` ficam no projeto `BankingCredit.Domain`, no namespace `BankingCredit.Domain.Common.Results`.
+
+O projeto `Application` usa esses tipos a partir de `Domain` e não mantém uma cópia própria.
+
+Factories de Value Objects de domínio podem retornar `Result<T>`, por exemplo `Cnpj.Criar(...)` retornando `Result<Cnpj>` e `Dinheiro.Criar(...)` retornando `Result<Dinheiro>`.
+
 ### Motivo
 
 Evita usar exceptions como fluxo normal da aplicação e melhora testabilidade.
+
+Value Objects de domínio, como `Cnpj` e `Dinheiro`, terão métodos de criação validados retornando `Result<T>`. Por isso, o Result Pattern precisa estar no `Domain`; o `Domain` não pode depender de `Application`.
+
+Não será criado um projeto `SharedKernel` nesta fase para manter a solução simples e alinhada ao objetivo de aprendizado incremental.
 
 ### Exemplos de erro esperado
 
@@ -448,3 +468,17 @@ Suficiente para APIs corporativas comuns e fácil de implementar.
 ### Reflexão Sênior/Master
 
 Keyset pagination pode ser melhor para alto volume, mas reduz flexibilidade de navegação por página.
+
+## DD-026 - Decisão futura sobre DbContext e Identity
+
+### Decisão pendente
+
+Antes da Fase 3, confirmar se a solução usará um único `DbContext` herdando de `IdentityDbContext` ou se manterá contextos separados para domínio e Identity.
+
+### Motivo
+
+A Tarefa 3.1 deve focar nos mapeamentos do domínio, enquanto a Tarefa 3.2 deve focar em Identity, `ApplicationUser`, roles e seed. Registrar essa decisão antes da implementação evita misturar persistência de domínio, autenticação e autorização em uma tarefa grande demais.
+
+### Diretriz temporária
+
+Até essa decisão ser confirmada, não antecipar a implementação completa de Identity na tarefa de DbContext do domínio.

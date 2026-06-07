@@ -1,4 +1,4 @@
-namespace BankingCredit.Application.Common.Results;
+namespace BankingCredit.Domain.Common.Results;
 
 public class Result
 {

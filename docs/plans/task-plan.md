@@ -81,7 +81,7 @@ Critérios de aceite:
 
 ### Tarefa 1.2 - Criar Result Pattern básico
 
-Criar tipos de resultado para Application/Domain:
+Criar tipos de resultado no projeto `BankingCredit.Domain`:
 
 - `Result`
 - `Result<T>`
@@ -91,11 +91,13 @@ Critérios de aceite:
 
 - representar sucesso/falha;
 - permitir mensagem/código de erro;
-- evitar exceptions para erro esperado.
+- evitar exceptions para erro esperado;
+- usar namespace `BankingCredit.Domain.Common.Results`;
+- permitir uso por Value Objects de domínio sem dependência de Application.
 
 Observação:
 
-Pode ficar em `Application.Common` ou em um projeto compartilhado se necessário. Para simplificar, usar em `Application` e expor o mínimo ao domínio.
+O Result Pattern deve ficar em `Domain`, não em `Application`, porque Value Objects como `Cnpj` e `Dinheiro` terão métodos de criação validados retornando `Result<T>`. Não criar projeto `SharedKernel` nesta fase.
 
 ### Tarefa 1.3 - Criar Value Object Cnpj
 
@@ -105,12 +107,14 @@ Implementar:
 - validação de tamanho;
 - validação de dígitos verificadores;
 - igualdade por valor.
+- método `Cnpj.Criar(...)` retornando `Result<Cnpj>` de `BankingCredit.Domain.Common.Results`.
 
 Critérios de aceite:
 
 - aceita CNPJ válido;
 - rejeita CNPJ inválido;
 - armazena número normalizado;
+- retorna `Result<Cnpj>` no método de criação;
 - possui testes unitários.
 
 ### Tarefa 1.4 - Criar Value Object Dinheiro
@@ -121,12 +125,14 @@ Implementar:
 - criação validada;
 - comparação básica;
 - igualdade por valor.
+- método `Dinheiro.Criar(...)` retornando `Result<Dinheiro>` de `BankingCredit.Domain.Common.Results`.
 
 Critérios de aceite:
 
 - rejeita valor negativo;
 - permite valor zero quando fizer sentido;
 - permite validação de maior que zero nos cenários necessários;
+- retorna `Result<Dinheiro>` no método de criação;
 - possui testes unitários.
 
 ### Tarefa 1.5 - Criar entidade Empresa
@@ -391,11 +397,10 @@ Critérios de aceite:
 
 ## Fase 3 - Infrastructure
 
-### Tarefa 3.1 - Configurar DbContext
+### Tarefa 3.1 - Configurar DbContext e mapeamentos do domínio
 
-Criar `BankingCreditDbContext` com:
+Criar `BankingCreditDbContext` focado nas entidades de domínio:
 
-- Identity;
 - Empresa;
 - PropostaCredito;
 - HistoricoStatusProposta.
@@ -405,7 +410,12 @@ Critérios de aceite:
 - mapeamentos via Fluent API;
 - decimal com precisão;
 - CNPJ persistido normalizado;
-- relacionamentos configurados.
+- relacionamentos configurados;
+- não implementar Identity completa nesta tarefa.
+
+Observação:
+
+Antes da Fase 3, confirmar a decisão sobre usar um único `DbContext` herdando de `IdentityDbContext` ou separar o contexto de domínio do contexto de Identity.
 
 ### Tarefa 3.2 - Configurar Identity
 
@@ -417,6 +427,7 @@ Criar:
 
 Critérios de aceite:
 
+- configurar ASP.NET Core Identity;
 - representante é criado por endpoint;
 - analista, gerente e admin por seed;
 - roles existem no banco.
@@ -461,24 +472,19 @@ Critérios de aceite:
 
 Configurar:
 
+- Program.cs mínimo;
 - controllers;
-- Swagger;
 - versionamento `/api/v1`;
-- authentication;
-- authorization;
-- FluentValidation;
-- Infrastructure;
-- Application;
-- Serilog;
-- OpenTelemetry;
+- DI de Application e Infrastructure quando essas composições já existirem;
+- authentication e authorization somente se já tiverem sido implementadas;
 - health checks.
 
 Critérios de aceite:
 
 - API sobe;
-- Swagger abre;
-- autenticação configurada;
-- health endpoint responde.
+- controllers são registrados;
+- health endpoint responde;
+- não antecipar Serilog, OpenTelemetry ou Swagger avançado nesta tarefa.
 
 ### Tarefa 4.2 - Criar middleware de tratamento global de exceptions
 
@@ -603,7 +609,9 @@ Critérios de aceite:
 - exportação simples no console ou configuração preparada;
 - sem stack pesada na V1.
 
-## Fase 6 - Testes
+## Fase 6 - Revisão e ampliação de cobertura de testes
+
+Esta fase existe para revisar lacunas e ampliar cobertura. Ela não substitui os testes que pertencem às tarefas anteriores: sempre que uma tarefa alterar comportamento de domínio ou Application, seus testes devem ser criados ou atualizados na própria tarefa.
 
 ### Tarefa 6.1 - Testes de Value Objects
 

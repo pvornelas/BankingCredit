@@ -1,7 +1,7 @@
-using BankingCredit.Application.Common.Results;
+using BankingCredit.Domain.Common.Results;
 using FluentAssertions;
 
-namespace BankingCredit.Tests.Application.Common.Results;
+namespace BankingCredit.Tests.Domain.Common.Results;
 
 public class ErrorTests
 {

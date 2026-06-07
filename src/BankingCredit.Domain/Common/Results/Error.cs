@@ -1,3 +1,3 @@
-namespace BankingCredit.Application.Common.Results;
+namespace BankingCredit.Domain.Common.Results;
 
 public sealed record Error(string Code, string Message);
