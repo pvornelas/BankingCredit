@@ -74,6 +74,15 @@ Do not change public contracts, domain terminology, or business rules without ch
 
 Use modern C# and .NET conventions.
 
+Language policy:
+
+- Domain language must be Portuguese.
+- Entity, value object, enum, business rule, error message, and validation message names/text should use Portuguese.
+- Internal exception messages should also use Portuguese.
+- Test method names may use Portuguese when they describe system behavior.
+- Widely recognized C# technical terms and conventions may remain in English when appropriate.
+- Technical API names such as `Result`, `Result<T>`, `Error`, `Code`, `Message`, `Value`, `Errors`, `IsSuccess`, and `IsFailure` may remain in English.
+
 Prefer:
 
 - Clear names in English for code.

@@ -55,13 +55,18 @@ Microserviços fazem sentido quando há necessidade real de escala organizaciona
 
 ### Decisão
 
-Entidades, enums e conceitos de domínio serão nomeados em português. Termos técnicos do ecossistema .NET permanecerão em inglês.
+Entidades, value objects, enums, regras de negócio, mensagens de erro e mensagens de validação serão nomeados ou escritos em português. Mensagens internas de exception também devem usar português.
+
+Termos técnicos e convenções amplamente reconhecidas no ecossistema C#/.NET podem permanecer em inglês quando fizer sentido.
 
 Exemplos:
 
 - `Empresa`
 - `PropostaCredito`
 - `StatusPropostaCredito`
+- `Result`
+- `Result<T>`
+- `Error`
 - `Controller`
 - `Repository`
 - `DbContext`
@@ -70,7 +75,7 @@ Exemplos:
 
 ### Motivo
 
-O domínio é bancário brasileiro e a linguagem de negócio fica mais clara em português. Ao mesmo tempo, frameworks e padrões técnicos são mais reconhecíveis em inglês.
+O domínio é bancário brasileiro e a linguagem de negócio fica mais clara em português. Ao mesmo tempo, frameworks, padrões técnicos e APIs técnicas simples podem ser mais reconhecíveis em inglês.
 
 ### Reflexão Sênior/Master
 
