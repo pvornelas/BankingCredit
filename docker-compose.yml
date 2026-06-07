@@ -1,0 +1,29 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: bankingcredit-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SQLSERVER_SA_PASSWORD:-BankingCredit_Dev123}
+      MSSQL_PID: Developer
+    ports:
+      - "${SQLSERVER_PORT:-1433}:1433"
+    volumes:
+      - bankingcredit_sqlserver_data:/var/opt/mssql
+    restart: unless-stopped
+
+  seq:
+    image: datalust/seq:latest
+    container_name: bankingcredit-seq
+    environment:
+      ACCEPT_EULA: "Y"
+    ports:
+      - "${SEQ_HTTP_PORT:-5340}:80"
+      - "${SEQ_INGESTION_PORT:-5341}:5341"
+    volumes:
+      - bankingcredit_seq_data:/data
+    restart: unless-stopped
+
+volumes:
+  bankingcredit_sqlserver_data:
+  bankingcredit_seq_data:
